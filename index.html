@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>朝礼スピーチの書</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  font-family: 'Hiragino Sans', 'Yu Gothic', sans-serif;
+  background: #000;
+  color: #fff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+body {
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* オープニング画面 */
+#opening {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  cursor: pointer;
+}
+#opening .border {
+  border: 4px double #fff;
+  padding: 30px 25px;
+  text-align: center;
+  background: #000;
+  max-width: 320px;
+  width: 85%;
+}
+#opening h1 {
+  font-size: 26px;
+  letter-spacing: 4px;
+  margin-bottom: 18px;
+  color: #ffe066;
+  text-shadow: 2px 2px 0 #000;
+  font-weight: bold;
+}
+#opening .subtitle {
+  font-size: 13px;
+  color: #fff;
+  margin-bottom: 24px;
+  letter-spacing: 2px;
+}
+#opening .icon {
+  font-size: 40px;
+  margin-bottom: 18px;
+}
+#opening .tap {
+  font-size: 12px;
+  color: #aaa;
+  margin-top: 18px;
+  animation: blink 1s infinite;
+  letter-spacing: 2px;
+}
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0.3; }
+}
+
+/* メイン画面 */
+#main {
+  display: none;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #001f4d 0%, #000814 100%);
+}
+header {
+  background: #000;
+  border-bottom: 3px double #fff;
+  padding: 12px 15px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+header h1 {
+  font-size: 17px;
+  color: #ffe066;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+/* タブ */
+.tabs {
+  display: flex;
+  background: #001a3d;
+  border-bottom: 2px solid #4a90e2;
+  position: sticky;
+  top: 49px;
+  z-index: 99;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.tab {
+  flex: 0 0 auto;
+  padding: 12px 14px;
+  font-size: 13px;
+  color: #aaa;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.tab.active {
+  color: #ffe066;
+  border-bottom: 3px solid #ffe066;
+  background: #002b5c;
+}
+
+/* コンテンツ */
+.content {
+  padding: 15px;
+  display: none;
+}
+.content.active {
+  display: block;
+}
+
+/* カード */
+.card {
+  background: rgba(255,255,255,0.05);
+  border: 2px solid #4a90e2;
+  border-radius: 4px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.card-title {
+  font-size: 14px;
+  color: #ffe066;
+  font-weight: bold;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+.card-body {
+  font-size: 14px;
+  color: #fff;
+  line-height: 1.8;
+}
+
+/* カテゴリーセレクト */
+.category-select {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 15px;
+}
+.cat-btn {
+  background: #002b5c;
+  color: #fff;
+  border: 2px solid #4a90e2;
+  padding: 10px 6px;
+  font-size: 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.cat-btn.active {
+  background: #ffe066;
+  color: #000;
+  border-color: #ffe066;
+}
+
+/* 例文カード */
+.example-card {
+  background: #001a3d;
+  border: 2px solid #4a90e2;
+  border-radius: 4px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.example-num {
+  font-size: 12px;
+  color: #ffe066;
+  font-weight: bold;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+.example-text {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #fff;
+  white-space: pre-wrap;
+}
+.example-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+.action-btn {
+  flex: 1;
+  background: #4a90e2;
+  color: #fff;
+  border: none;
+  padding: 8px;
+  font-size: 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.action-btn.fav {
+  background: #c44;
+}
+.action-btn.fav.active {
+  background: #ff6b6b;
+}
+.action-btn.copy {
+  background: #2a7;
+}
+
+/* セクション見出し */
+.section-title {
+  font-size: 15px;
+  color: #ffe066;
+  font-weight: bold;
+  margin: 18px 0 10px 0;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #4a90e2;
+  letter-spacing: 2px;
+}
+.section-title:first-child {
+  margin-top: 0;
+}
+
+/* 発声練習 */
+.training-step {
+  background: rgba(255,255,255,0.03);
+  border-left: 4px solid #ffe066;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 0 4px 4px 0;
+}
+.step-num {
+  display: inline-block;
+  background: #ffe066;
+  color: #000;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  margin-right: 8px;
+}
+.step-title {
+  font-weight: bold;
+  color: #ffe066;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+.step-desc {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #fff;
+}
+
+/* タイマー */
+.timer-box {
+  background: #000;
+  border: 3px double #ffe066;
+  padding: 15px;
+  text-align: center;
+  margin-bottom: 15px;
+  border-radius: 4px;
+}
+.timer-display {
+  font-size: 48px;
+  color: #ffe066;
+  font-weight: bold;
+  font-family: monospace;
+  letter-spacing: 4px;
+  margin: 8px 0;
+}
+.timer-controls {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+.timer-btn {
+  background: #4a90e2;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  font-size: 13px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.timer-btn.stop {
+  background: #c44;
+}
+
+/* お気に入りタブ */
+.empty-msg {
+  text-align: center;
+  color: #888;
+  padding: 40px 20px;
+  font-size: 13px;
+}
+
+/* メモ */
+.memo-area {
+  width: 100%;
+  background: #001a3d;
+  border: 2px solid #4a90e2;
+  color: #fff;
+  padding: 12px;
+  font-size: 14px;
+  border-radius: 4px;
+  min-height: 200px;
+  font-family: inherit;
+  resize: vertical;
+}
+.memo-save {
+  background: #2a7;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  width: 100%;
+  font-size: 14px;
+  border-radius: 4px;
+  font-weight: bold;
+  margin-top: 8px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+/* お尻締め解説 */
+.effect-item {
+  background: rgba(255,224,102,0.1);
+  border: 1px solid #ffe066;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+}
+.effect-num {
+  color: #ffe066;
+  font-weight: bold;
+  font-size: 16px;
+  margin-right: 6px;
+}
+.effect-title {
+  font-size: 14px;
+  color: #ffe066;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+.effect-desc {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* トースト */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffe066;
+  color: #000;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.toast.show {
+  opacity: 1;
+}
+
+/* 検索 */
+.search-box {
+  width: 100%;
+  background: #001a3d;
+  border: 2px solid #4a90e2;
+  color: #fff;
+  padding: 10px 12px;
+  font-size: 14px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+/* 練習モード */
+.practice-display {
+  background: #fff;
+  color: #000;
+  padding: 25px 18px;
+  border-radius: 8px;
+  font-size: 17px;
+  line-height: 2;
+  min-height: 200px;
+  white-space: pre-wrap;
+  margin-bottom: 12px;
+  border: 3px double #4a90e2;
+}
+</style>
+</head>
+<body>
+
+<!-- オープニング -->
+<div id="opening">
+  <div class="border">
+    <div class="icon">📯</div>
+    <h1>朝礼スピーチの書</h1>
+    <div class="subtitle">伏見郵便局 集荷班</div>
+    <div style="font-size:11px;color:#aaa;margin-top:10px;letter-spacing:1px;">～当番の心得～</div>
+    <div class="tap">▼ TAP TO START ▼</div>
+  </div>
+</div>
+
+<!-- メイン -->
+<div id="main">
+  <header>
+    <h1>📯 朝礼スピーチの書 📯</h1>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="examples">例文集</button>
+    <button class="tab" data-tab="favorites">お気に入り</button>
+    <button class="tab" data-tab="training">発声練習</button>
+    <button class="tab" data-tab="oshiri">お尻締め</button>
+    <button class="tab" data-tab="practice">本番練習</button>
+    <button class="tab" data-tab="memo">マイメモ</button>
+  </div>
+
+  <!-- 例文集タブ -->
+  <div class="content active" id="tab-examples">
+    <input type="text" class="search-box" id="searchBox" placeholder="🔍 キーワードで検索...">
+    <div class="category-select" id="categoryButtons"></div>
+    <div id="exampleList"></div>
+  </div>
+
+  <!-- お気に入りタブ -->
+  <div class="content" id="tab-favorites">
+    <div class="section-title">⭐ お気に入り例文</div>
+    <div id="favoriteList"></div>
+  </div>
+
+  <!-- 発声練習タブ -->
+  <div class="content" id="tab-training">
+    <div class="section-title">🎤 発声練習の流れ</div>
+    <div class="training-step">
+      <div class="step-title"><span class="step-num">1</span>姿勢を整える</div>
+      <div class="step-desc">足を肩幅に開いて立つ。背筋を伸ばし、肩の力を抜く。お尻の穴をキュッと締める。</div>
+    </div>
+    <div class="training-step">
+      <div class="step-title"><span class="step-num">2</span>腹式呼吸</div>
+      <div class="step-desc">鼻からゆっくり息を吸いながらお腹を膨らませる。口からゆっくり吐く（吸う倍の時間で）。5回繰り返す。</div>
+    </div>
+    <div class="training-step">
+      <div class="step-title"><span class="step-num">3</span>ロングトーン「あー」</div>
+      <div class="step-desc">息を吸ってから「あー」と長く声を出す。お腹に手を当てて固くなっているか確認。10〜15秒×3回。</div>
+    </div>
+    <div class="training-step">
+      <div class="step-title"><span class="step-num">4</span>滑舌練習</div>
+      <div class="step-desc">口を大きく動かして「あえいうえおあお」「かけきくけこかこ」と母音をはっきり発音。</div>
+    </div>
+    <div class="training-step">
+      <div class="step-title"><span class="step-num">5</span>早口言葉</div>
+      <div class="step-desc">「東京特許許可局」「赤巻紙青巻紙黄巻紙」などをゆっくり→早くと変化させる。</div>
+    </div>
+
+    <div class="section-title">📋 話し方のコツ</div>
+    <div class="card">
+      <div class="card-body">
+        ・句読点で意識的に「間」を取る<br>
+        ・大事なところの前で一拍おく<br>
+        ・文末まではっきり言い切る<br>
+        ・普段より少しゆっくり、少し大きく<br>
+        ・聞き手の目を見る（複数なら順に視線を）
+      </div>
+    </div>
+
+    <div class="section-title">⏱ 発声タイマー</div>
+    <div class="timer-box">
+      <div style="font-size:12px;color:#aaa;">ロングトーン用</div>
+      <div class="timer-display" id="trainingTimer">00:00</div>
+      <div class="timer-controls">
+        <button class="timer-btn" onclick="startTrainingTimer()">スタート</button>
+        <button class="timer-btn stop" onclick="stopTrainingTimer()">ストップ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- お尻締めタブ -->
+  <div class="content" id="tab-oshiri">
+    <div class="section-title">💪 お尻締めの極意</div>
+    <div class="card">
+      <div class="card-title">なぜ効果があるのか</div>
+      <div class="card-body" style="font-size:13px;">
+        声を出すための「呼吸を支えるインナーマッスル」は4つあります。<br><br>
+        ① 腹横筋<br>
+        ② 多裂筋<br>
+        ③ 横隔膜<br>
+        ④ 骨盤底筋群（肛門の周りの筋肉）<br><br>
+        お尻を締めると④が働き、お腹の底が安定し、強い息が出せるようになります。
+      </div>
+    </div>
+
+    <div class="section-title">✨ 5つの効果</div>
+    <div class="effect-item">
+      <div class="effect-title"><span class="effect-num">①</span>声に張りと安定感</div>
+      <div class="effect-desc">体全体が「楽器」として安定し、声がブレなくなる。</div>
+    </div>
+    <div class="effect-item">
+      <div class="effect-title"><span class="effect-num">②</span>喉が枯れにくい</div>
+      <div class="effect-desc">お腹で声を支えるので喉に負担がかからず、長く話しても疲れにくい。</div>
+    </div>
+    <div class="effect-item">
+      <div class="effect-title"><span class="effect-num">③</span>声が遠くまで通る</div>
+      <div class="effect-desc">息の量が多くなり、声帯がしっかり振動。ハキハキした印象に。</div>
+    </div>
+    <div class="effect-item">
+      <div class="effect-title"><span class="effect-num">④</span>緊張で上ずらない</div>
+      <div class="effect-desc">下半身が安定して重心が下がるので、声が上ずるのを防げる。</div>
+    </div>
+    <div class="effect-item">
+      <div class="effect-title"><span class="effect-num">⑤</span>姿勢が良くなる</div>
+      <div class="effect-desc">自然に背筋が伸び、お腹も引き締まる。声の通り道がまっすぐに。</div>
+    </div>
+
+    <div class="section-title">🎯 朝礼での実践</div>
+    <div class="card">
+      <div class="card-body" style="font-size:13px;">
+        スピーチ前、順番が回ってくる直前に：<br><br>
+        <b style="color:#ffe066;">1.</b> 足を肩幅に開いて立つ<br>
+        <b style="color:#ffe066;">2.</b> お尻の穴をキュッと締める（5割の力でOK）<br>
+        <b style="color:#ffe066;">3.</b> おへその下（丹田）に少し力を入れる<br>
+        <b style="color:#ffe066;">4.</b> 肩の力を抜いて、息を吐きながら話し始める<br><br>
+        <span style="color:#ffe066;">★ コツ ★</span><br>
+        締め続ける必要はなく、第一声で締まっていればそれが土台になります。
+      </div>
+    </div>
+
+    <div class="section-title">🏋 普段の鍛え方</div>
+    <div class="card">
+      <div class="card-body" style="font-size:13px;">
+        電車待ち、座り仕事中などにこっそり<br>
+        「お尻キュッ」を1日10回。<br><br>
+        ・5秒締める→3秒緩める<br>
+        ・これを10セット<br><br>
+        本番で自然と体が反応してくれます。
+      </div>
+    </div>
+  </div>
+
+  <!-- 本番練習タブ -->
+  <div class="content" id="tab-practice">
+    <div class="section-title">🎙 本番モード</div>
+    <div class="card">
+      <div class="card-body" style="font-size:13px;">
+        例文を選んで「練習する」を押すと大画面表示。<br>
+        タイマーで時間を計りながら声に出して練習しましょう。
+      </div>
+    </div>
+    <div id="practiceDisplay" class="practice-display">
+      （例文集タブで「練習する」を押すとここに表示されます）
+    </div>
+    <div class="timer-box">
+      <div style="font-size:12px;color:#aaa;">スピーチ時間（目標 1〜2分）</div>
+      <div class="timer-display" id="practiceTimer">00:00</div>
+      <div class="timer-controls">
+        <button class="timer-btn" onclick="startPracticeTimer()">スタート</button>
+        <button class="timer-btn stop" onclick="stopPracticeTimer()">リセット</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- メモタブ -->
+  <div class="content" id="tab-memo">
+    <div class="section-title">📝 マイ朝礼ネタ帳</div>
+    <div class="card">
+      <div class="card-body" style="font-size:12px;">
+        日々の気づき、お客様とのやりとり、ヒヤッとしたことなどをメモ。<br>
+        当番前日に見返してネタにしましょう。
+      </div>
+    </div>
+    <textarea class="memo-area" id="memoArea" placeholder="例：&#10;・〇月〇日 雨の集荷でお客様が玄関まで荷物を…&#10;・〇月〇日 国際小包で内容品の確認に時間がかかった件…"></textarea>
+    <button class="memo-save" onclick="saveMemo()">💾 保存する</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ================================
+// データ
+// ================================
+const examples = {
+  '集荷': [
+    {n:1, t:`おはようございます。
+先日集荷に伺ったとき、お客様が荷物をきれいに梱包し直してくださっていて、「これで大丈夫かな？」と聞かれました。こちらは受け取るだけのつもりでしたが、お客様は前の日から準備してくださっているんだと改めて気づきました。
+「ちょうどいい梱包ですよ」とひと言お伝えするだけで、お客様も安心されると思います。今日もよろしくお願いします。`},
+    {n:2, t:`おはようございます。
+いつも集荷に伺っているお客様から、「今日は荷物ないんやけど、顔見たくて待ってたわ」と言われたことがあります。
+私たちにとっては毎日のルートでも、お客様にとっては一日のちょっとした楽しみになっていることもあるんだなと感じました。今日もひと声を大事にしていきたいと思います。よろしくお願いします。`},
+    {n:3, t:`おはようございます。
+集荷で初めてのお客様のお宅に伺ったとき、玄関先で少し緊張されている様子だったので、「初めてのご利用ですか？大丈夫ですよ」と声をかけたら、ホッとした表情をされました。
+こちらは慣れていても、お客様は初めてということがよくあります。少しの言葉かけで安心していただけるのを大事にしたいです。よろしくお願いします。`},
+    {n:4, t:`おはようございます。
+雨の日の集荷で、お客様が玄関まで荷物を運んで待っていてくださることがあります。「中まで取りに行きますよ」とお伝えすると、申し訳なさそうにされる方も。
+こちらが一歩踏み込むことでお客様の負担を減らせるので、今日も気持ちよく動いていきましょう。よろしくお願いします。`},
+    {n:5, t:`おはようございます。
+先日、集荷でお年寄りのお客様から「字が小さくて伝票が書きにくい」と言われました。代わりに記入のお手伝いをしたら、すごく感謝されて。
+こういう小さなお手伝いが、私たちの仕事の中でできることなんだなと感じました。今日もよろしくお願いします。`}
+  ],
+  '窓口': [
+    {n:6, t:`おはようございます。
+窓口に立っていると、料金や送り方で迷われているお客様がよくいらっしゃいます。お客様が言葉に詰まったときは、こちらから「お急ぎですか？」「中身は壊れ物ですか？」と聞いてあげると、ぐっと話が進みます。
+待たせない工夫を、今日も意識していきましょう。よろしくお願いします。`},
+    {n:7, t:`おはようございます。
+先日、窓口で「これ送りたいんやけど、どう書いたらいいか分からんくて」とお客様が伝票を持ってきてくださいました。一緒に書き方をご案内したら、「丁寧に教えてくれてありがとう」と言っていただけました。
+当たり前のことを丁寧にする、これが信頼につながるんだなと感じます。今日もよろしくお願いします。`},
+    {n:8, t:`おはようございます。
+窓口でお客様をお待たせしてしまったとき、「お待たせしました」のひと言があるかないかで、お客様の表情がずいぶん違うなと感じます。
+忙しいときほど、ひと言を忘れずにいきたいです。今日もよろしくお願いします。`},
+    {n:9, t:`おはようございます。
+先日、窓口で料金のご案内をしていたら、お客様から「思ったより安いんやね」と言っていただきました。郵便局の料金は意外と知られていないんだなと改めて感じました。
+こちらから「定形外なら〇円ですよ」と選択肢を出すと、お客様も納得して選びやすくなります。今日もよろしくお願いします。`}
+  ],
+  '国際': [
+    {n:10, t:`おはようございます。
+最近、国際小包を出されるお客様が増えています。内容品の書き方や、送れる・送れないものの確認で時間がかかることも多いので、こちらから「中身は何ですか？」「液体やバッテリーは入っていませんか？」と先に聞くとスムーズです。
+お客様も「先に教えてくれて助かった」と言ってくださることが多いです。今日もよろしくお願いします。`},
+    {n:11, t:`おはようございます。
+国際小包の窓口で、お客様が「送れるかどうか分からない」と不安そうにされることがあります。こちらが少しでも自信を持ってご案内できるように、私自身も日々勉強だなと感じています。
+分からないときは「確認しますね」と一旦お伝えして、正確にお返しする。これが一番大事だと思っています。今日もよろしくお願いします。`},
+    {n:12, t:`おはようございます。
+先日、海外に荷物を送るお客様から「向こうの家族にちゃんと届くかな」と心配されていました。追跡番号の見方をお伝えしたら、「これで安心して待てる」と笑顔になられて。
+物を運ぶだけじゃなくて、お客様の気持ちも一緒にお預かりしているんだなと感じた瞬間でした。今日もよろしくお願いします。`}
+  ],
+  'クレーム': [
+    {n:13, t:`おはようございます。
+お客様からお叱りを受けたとき、つい言い訳から入ってしまいそうになりますが、まずは「ご不便をおかけしました」とお詫びの言葉から始めるだけで、お客様の表情が変わります。
+事情を説明するのはその後で十分です。今日もよろしくお願いします。`},
+    {n:14, t:`おはようございます。
+先日、配達の件でお問い合わせをいただいたとき、お客様の話を最後まで聞くことの大切さを改めて感じました。途中で説明したくなる気持ちをぐっと抑えて、まず聞く。
+それだけでお客様の気持ちもずいぶん落ち着かれます。今日も「聞く」を意識していきましょう。よろしくお願いします。`},
+    {n:15, t:`おはようございます。
+どうしてもこちらでは対応しきれない場面もありますが、そんなときも「担当に確認して、必ず折り返します」とお伝えするだけで、お客様の不安はずいぶん減ります。
+「分からない」で終わらせず、「確認します」につなぐ。今日も心がけていきましょう。よろしくお願いします。`}
+  ],
+  '挨拶': [
+    {n:16, t:`おはようございます。
+集荷でも窓口でも、最初の「こんにちは」「おはようございます」の声の大きさで、その後のやりとりの空気が決まる気がします。
+自分が疲れているときほど、声を意識して出していきたいなと思います。今日もよろしくお願いします。`},
+    {n:17, t:`おはようございます。
+先日、お客様から「あんたいつも笑顔やね」と言っていただいたことがあります。自分では特別意識していなかったので驚きましたが、表情って自然と相手に伝わるんだなと思いました。
+鏡を見る余裕がなくても、口角を少し上げるだけで声も明るくなります。今日もいい表情でいきましょう。よろしくお願いします。`},
+    {n:18, t:`おはようございます。
+「ありがとうございました」を、棒読みじゃなくて気持ちを込めて言えているかな、と最近自分で振り返ることがあります。
+同じ言葉でも、込める気持ちで全然違って伝わる。今日も一回一回を大事にしたいです。よろしくお願いします。`}
+  ],
+  '地域': [
+    {n:19, t:`おはようございます。
+集荷ルートで毎日お会いする常連のお客様がいます。最近お顔を見ないなと思っていたら、「入院していた」と教えてくださって。
+私たちは荷物を運ぶ仕事ですが、地域の方の様子を見守る役目も少しあるのかもしれないと感じました。今日もよろしくお願いします。`},
+    {n:20, t:`おはようございます。
+伏見はご年配のお客様も多くて、集荷のときに少しお話しすることもあります。世間話のようでも、お客様にとってはその時間が大事だったりします。
+急いでいてもひと呼吸、お客様の話に耳を傾けられるようにしたいです。今日もよろしくお願いします。`}
+  ],
+  '季節': [
+    {n:21, t:`おはようございます。
+今朝はぐっと冷え込みましたね。こういう日はバイクや車の窓ガラスが凍っていることもあるので、出発前のひと手間で安全確認をお願いします。私も先日、急いで出ようとして滑りかけたので、皆さんも足元気をつけてください。
+今日も一日、よろしくお願いします。`},
+    {n:22, t:`おはようございます。
+今日もあいにくの雨ですね。雨の日は集荷物が濡れないようにお客様も気にされているので、ひと声「濡れないように運びますね」と添えるだけで安心していただけると思います。
+私も意識してやってみます。今日もよろしくお願いします。`},
+    {n:23, t:`おはようございます。
+今日も暑くなりそうですね。水分補給と、できれば塩分も意識して取るようにしてください。集荷中に体調が悪くなったら、無理せず早めに連絡を入れる、これが一番大事だと思います。
+お互い声をかけ合っていきましょう。よろしくお願いします。`}
+  ],
+  '安全': [
+    {n:24, t:`おはようございます。
+先日、伏見の細い道で出会い頭にヒヤッとすることがありました。慣れた道ほど油断しやすいので、改めて交差点では一呼吸おいて確認、を心がけたいと思います。
+今日も安全第一でいきましょう。よろしくお願いします。`},
+    {n:25, t:`おはようございます。
+今週は連休前で道が混みやすい時期ですね。時間に追われると焦りが出るので、少し早めの出発を意識して、安全運転でいきましょう。
+今日もよろしくお願いします。`}
+  ],
+  '🌸自己紹介': [
+    // ━━ 基本・無難 ━━
+    {n:201, t:`このたび〇〇部に配属となりました、〇〇と申します。
+〇〇から参りました。一日も早く皆様のお役に立てるよう、精一杯努力してまいります。
+分からないことばかりでご迷惑をおかけすると思いますが、ご指導のほど、よろしくお願いいたします。`},
+    {n:202, t:`本日よりお世話になります、〇〇と申します。
+これまで〇〇の仕事をしておりましたが、新しい環境で一から学ばせていただく気持ちで臨みたいと思っております。
+皆様にご迷惑をおかけすることもあるかと存じますが、どうぞよろしくお願いいたします。`},
+    {n:203, t:`〇〇と申します。本日からお世話になります。
+出身は〇〇で、趣味は〇〇です。
+仕事の覚えは早い方ではないかもしれませんが、誠実に取り組むことを大事にしております。
+分からないことは遠慮なくお伺いしますので、ご指導のほどよろしくお願いいたします。`},
+
+    // ━━ 中途採用 ━━
+    {n:204, t:`このたび中途で入社いたしました、〇〇と申します。
+前職では〇〇の業務に〇年携わっておりました。これまでの経験を活かしつつ、新しい職場のやり方を一から学ばせていただきたいと思っております。
+慣れるまで皆様にお世話になることが多いかと存じますが、どうぞよろしくお願いいたします。`},
+    {n:205, t:`本日からお世話になります、〇〇と申します。
+前職は〇〇業界で〇年勤めておりましたが、新しい挑戦をしたいと思い、こちらにお世話になることになりました。
+業界が違う部分も多く、皆様から教えていただくことばかりだと思います。一日も早く戦力となれるよう頑張りますので、よろしくお願いいたします。`},
+    {n:206, t:`〇〇と申します。中途入社でお世話になります。
+前職での経験を活かしながらも、こちらのやり方をしっかり身につけていきたいと考えております。
+最初は分からないことだらけで、たくさん質問させていただくと思います。お手数をおかけしますが、ご指導のほどよろしくお願いいたします。`},
+
+    // ━━ 趣味・人柄を交える ━━
+    {n:207, t:`〇〇と申します。本日よりお世話になります。
+趣味は〇〇で、休みの日はたいてい〇〇をして過ごしております。
+仕事はもちろん、休憩時間などにも気軽に声をかけていただけると嬉しいです。
+ご迷惑をおかけすることもあるかと思いますが、どうぞよろしくお願いいたします。`},
+    {n:208, t:`はじめまして、〇〇と申します。
+〇〇県〇〇市の出身で、〇〇好きが高じてよく〇〇に出かけております。
+人と話すのは好きな方ですので、お声がけいただければ喜んでお話しさせていただきます。
+これから皆様と一緒に働けることを楽しみにしております。よろしくお願いいたします。`},
+    {n:209, t:`〇〇と申します。本日からよろしくお願いいたします。
+最近ハマっていることは〇〇で、ちょっとした特技は〇〇です。
+お役に立てるかわかりませんが、何か共通の話題があればぜひ声をかけてください。
+仕事面ではまだ右も左も分かりませんので、丁寧にご指導いただけますと幸いです。`},
+
+    // ━━ 新卒・若手 ━━
+    {n:210, t:`本日よりお世話になります、新入社員の〇〇と申します。
+〇〇大学を卒業し、本日からこちらの会社で社会人としての一歩を踏み出します。
+学生気分が抜けない部分もあるかと思いますが、一日も早く社会人として成長できるよう、精一杯頑張ります。
+ご指導ご鞭撻のほど、よろしくお願いいたします。`},
+    {n:211, t:`〇〇と申します。本日から仲間入りさせていただきます。
+学生時代は〇〇に打ち込んでまいりました。そこで学んだ「コツコツ続けることの大切さ」を、これからの仕事でも活かしていきたいと思っております。
+皆様にたくさん教えていただきながら、早く一人前になれるよう頑張ります。
+よろしくお願いいたします。`},
+
+    // ━━ 短め・略式 ━━
+    {n:212, t:`〇〇と申します。本日よりお世話になります。
+分からないことばかりですので、皆様にいろいろと教えていただきたく思っております。
+どうぞよろしくお願いいたします。`},
+    {n:213, t:`本日よりお世話になります、〇〇です。
+一日も早く皆様のお力になれるよう、頑張ります。
+ご指導のほど、よろしくお願いいたします。`},
+    {n:214, t:`〇〇と申します。
+本日から皆様と一緒に働かせていただきます。
+よろしくお願いいたします。`},
+
+    // ━━ 異動・転勤 ━━
+    {n:215, t:`このたび〇〇から異動してまいりました、〇〇と申します。
+前の部署では〇〇の仕事をしておりましたが、こちらの業務は初めてのことも多く、皆様から学ばせていただきたいと思っております。
+慣れるまで時間がかかるかもしれませんが、精一杯頑張りますので、よろしくお願いいたします。`},
+    {n:216, t:`〇〇支店から参りました、〇〇と申します。
+〇〇の地は初めてでまだ右も左も分かりませんが、地域に馴染めるよう努めてまいります。
+仕事の面でも、こちらのやり方を一から教えていただきたいと思っております。
+どうぞよろしくお願いいたします。`},
+
+    // ━━ パート・アルバイト ━━
+    {n:217, t:`本日よりお世話になります、〇〇と申します。
+〇〇に住んでおりまして、〇〇の時間帯で勤務させていただきます。
+こうしたお仕事は初めてですので、最初はご迷惑をおかけすると思いますが、早く慣れるように頑張ります。
+よろしくお願いいたします。`},
+    {n:218, t:`〇〇と申します。本日からお世話になります。
+週〇日、〇〇の時間でお世話になります。
+家事や育児の合間ではありますが、せっかくご縁をいただいたお仕事ですので、しっかり務めさせていただきます。
+ご迷惑をおかけすることもあるかと存じますが、どうぞよろしくお願いいたします。`},
+
+    // ━━ 少し個性を出す ━━
+    {n:219, t:`〇〇と申します。本日よりお世話になります。
+小さなことですが、私のモットーは「分からないことはその場で聞く」です。皆様にはたくさんお時間を取らせてしまうかもしれませんが、その分、早く戦力になれるよう頑張ります。
+お忙しいところ恐縮ですが、声をかけやすい雰囲気を作っていただけますと幸いです。
+どうぞよろしくお願いいたします。`},
+    {n:220, t:`〇〇と申します。本日からお世話になります。
+私の名前の〇〇は、〇〇という意味があり、両親がそういう人になってほしいとつけてくれました。名前負けしないように、日々精進してまいります。
+皆様にいろいろと教えていただきながら、少しでも早くお役に立てるよう頑張ります。
+よろしくお願いいたします。`}
+  ],
+  '🕊喪主': [
+    // ━━ 通夜 ━━
+    {n:101, t:`本日はお忙しい中、亡き父〇〇の通夜にお越しいただき、誠にありがとうございます。
+生前、父が皆様から賜りましたご厚情に、心より御礼申し上げます。
+ささやかではございますが、別室にお食事の用意をしておりますので、お時間の許す限り、父との思い出話などお聞かせいただければ幸いです。
+本日は誠にありがとうございました。`},
+    {n:102, t:`本日はご多用のところ、亡き母〇〇の通夜にご参列くださり、誠にありがとうございます。
+母は〇月〇日、〇歳にて永眠いたしました。生前は皆様に大変お世話になり、家族一同心より感謝申し上げます。
+明日は〇時より葬儀・告別式を執り行います。お時間がございましたら、どうぞお見送りください。
+本日は誠にありがとうございました。`},
+    {n:103, t:`本日はお忙しい中、〇〇の通夜にお越しいただきまして、誠にありがとうございます。
+故人も皆様にお見送りいただき、さぞ喜んでいることと存じます。
+ささやかながらお食事をご用意いたしました。故人を偲びながら、ごゆっくりお過ごしいただければと思います。
+本日は誠にありがとうございました。`},
+    {n:104, t:`遺族を代表いたしまして、ひと言ご挨拶申し上げます。
+本日は亡き父〇〇のためにお運びいただき、ありがとうございます。
+父は長く病と闘ってまいりましたが、最期は家族に見守られ、安らかに旅立つことができました。これも皆様の温かいお心遣いのおかげと、深く感謝しております。
+本日は誠にありがとうございました。`},
+    {n:105, t:`本日はご多忙の折、亡き〇〇の通夜にご会葬賜り、誠にありがとうございます。
+故人が生前、皆様より賜りましたご厚誼に対しまして、改めて御礼申し上げます。
+明日の葬儀は〇時より、こちらの会場にて執り行います。
+本日は誠にありがとうございました。`},
+
+    // ━━ 葬儀・告別式 ━━
+    {n:106, t:`遺族を代表いたしまして、ひと言ご挨拶を申し上げます。
+本日はご多用にもかかわらず、亡き父〇〇の葬儀・告別式にご会葬賜り、誠にありがとうございました。
+生前、父が皆様から賜りましたご厚情に、家族一同、心より御礼申し上げます。
+今後とも、変わらぬお付き合いを賜りますよう、よろしくお願い申し上げます。
+本日は誠にありがとうございました。`},
+    {n:107, t:`本日は亡き母〇〇のためにお越しいただき、誠にありがとうございました。
+母は〇歳の生涯を閉じましたが、皆様に温かく見守られ、幸せな人生だったと存じます。
+残された家族一同、母の教えを胸に、力を合わせて歩んでまいります。
+今後とも変わらぬご厚誼を賜りますようお願い申し上げ、御礼の挨拶とさせていただきます。
+本日は誠にありがとうございました。`},
+    {n:108, t:`遺族を代表いたしまして、皆様に御礼を申し上げます。
+本日はお忙しい中、亡き〇〇の葬儀にご参列いただき、ありがとうございました。
+故人もこのように多くの皆様にお見送りいただき、さぞ安らかに旅立てたことと存じます。
+生前のご厚誼に深く感謝申し上げますとともに、今後とも変わらぬお付き合いをお願い申し上げます。
+本日は誠にありがとうございました。`},
+    {n:109, t:`本日はご多忙のところ、亡き父〇〇の葬儀にご会葬いただき、誠にありがとうございました。
+父は〇月〇日、家族に見守られながら、〇歳の生涯を静かに閉じました。
+生前、父が皆様から賜りましたご厚情に深く感謝申し上げます。残された家族にも、これまでと変わらぬお付き合いを賜りますよう、お願い申し上げます。
+本日は誠にありがとうございました。`},
+    {n:110, t:`遺族を代表し、ひと言御礼を申し上げます。
+本日はお忙しい中、亡き〇〇のためにお運びいただき、ありがとうございました。
+故人は生前、多くの方々に支えられ、本当に幸せな人生だったと思います。皆様には心より感謝申し上げます。
+簡単ではございますが、御礼の挨拶とさせていただきます。
+本日は誠にありがとうございました。`},
+
+    // ━━ 出棺 ━━
+    {n:111, t:`本日はお忙しい中、亡き父〇〇のためにお見送りいただき、誠にありがとうございました。
+父は〇歳でこの世を去りましたが、最期まで家族を思い、穏やかに旅立ちました。
+これより火葬場へと出発いたします。皆様の温かいお見送りを胸に、父も安らかに旅立てることと存じます。
+本日は誠にありがとうございました。`},
+    {n:112, t:`本日はご多用のところ、母〇〇のためにお集まりいただき、誠にありがとうございました。
+母は皆様に支えられ、幸せな一生を送ることができました。家族一同、心より御礼申し上げます。
+これより出棺いたします。最後のお見送りを賜りますよう、よろしくお願い申し上げます。
+本日は誠にありがとうございました。`},
+    {n:113, t:`遺族を代表いたしまして、皆様に御礼を申し上げます。
+本日はお忙しい中、亡き〇〇のためにお越しいただき、ありがとうございました。
+故人もこのように多くの皆様にお見送りいただけて、幸せだったと思います。
+これより出棺の運びとなります。最後のお別れをお願い申し上げます。
+本日は誠にありがとうございました。`},
+    {n:114, t:`本日はお忙しい中、最後のお見送りにお越しいただき、誠にありがとうございます。
+〇〇も多くの皆様にお見送りいただき、心安らかに旅立てることと存じます。
+生前のご厚誼に、家族一同、改めまして深く感謝申し上げます。
+本日は誠にありがとうございました。`},
+
+    // ━━ 精進落とし ━━
+    {n:115, t:`本日は長時間にわたり、亡き父〇〇のためにお付き合いいただき、誠にありがとうございました。
+皆様のおかげで、無事に葬儀を終えることができました。
+ささやかではございますが、お食事をご用意いたしました。故人を偲びながら、ごゆっくりお過ごしいただければと思います。
+本日は誠にありがとうございました。`},
+    {n:116, t:`本日はご多忙の中、最後までお付き合いいただき、誠にありがとうございました。
+皆様のお力添えのおかげで、母を無事に送り出すことができました。心より御礼申し上げます。
+ささやかなお食事ではございますが、お時間の許す限り、お召し上がりください。
+本日は誠にありがとうございました。`},
+    {n:117, t:`本日はお忙しい中、最後までお見送りいただき、誠にありがとうございました。
+おかげさまをもちまして、滞りなく葬儀を終えることができました。
+ささやかながらお食事をご用意いたしましたので、故人を偲びながら、お召し上がりいただければ幸いです。
+本日は誠にありがとうございました。`},
+
+    // ━━ 短め・略式 ━━
+    {n:118, t:`本日はお忙しい中、ご会葬いただき、誠にありがとうございました。
+亡き〇〇に代わりまして、家族一同、心より御礼申し上げます。
+今後とも変わらぬお付き合いを賜りますよう、お願い申し上げます。
+本日は誠にありがとうございました。`},
+    {n:119, t:`本日はお忙しい中、亡き〇〇のためにお運びいただき、誠にありがとうございました。
+皆様のお心遣いに、家族一同、深く感謝しております。
+簡単ではございますが、御礼の挨拶とさせていただきます。
+本日は誠にありがとうございました。`},
+    {n:120, t:`本日は誠にありがとうございました。
+皆様のおかげで、故人〇〇を無事に送り出すことができました。
+家族一同、心より御礼申し上げます。
+今後とも変わらぬご厚誼を賜りますよう、よろしくお願い申し上げます。`}
+  ]
+};
+
+// ================================
+// 状態
+// ================================
+let currentCategory = '集荷';
+let favorites = JSON.parse(localStorage.getItem('speechApp_favs') || '[]');
+let audioCtx = null;
+
+// ================================
+// オープニング
+// ================================
+document.getElementById('opening').addEventListener('click', () => {
+  // AudioContext初期化（iOS Safari対策）
+  if (!audioCtx) {
+    try {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      audioCtx.resume();
+    } catch(e) {}
+  }
+  playFanfare();
+  setTimeout(() => {
+    document.getElementById('opening').style.display = 'none';
+    document.getElementById('main').style.display = 'block';
+    renderCategoryButtons();
+    renderExamples();
+    loadMemo();
+  }, 1800);
+});
+
+// ファンファーレ
+function playFanfare() {
+  if (!audioCtx) return;
+  const notes = [
+    {f:523, t:0, d:0.15}, // ド
+    {f:659, t:0.15, d:0.15}, // ミ
+    {f:784, t:0.30, d:0.15}, // ソ
+    {f:1047, t:0.45, d:0.45} // 高ド
+  ];
+  notes.forEach(n => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'square';
+    osc.frequency.value = n.f;
+    gain.gain.setValueAtTime(0.15, audioCtx.currentTime + n.t);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + n.t + n.d);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(audioCtx.currentTime + n.t);
+    osc.stop(audioCtx.currentTime + n.t + n.d);
+  });
+}
+
+// 効果音
+function playBeep(freq) {
+  if (!audioCtx) return;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = 'square';
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + 0.1);
+}
+
+// ================================
+// タブ切り替え
+// ================================
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    playBeep(800);
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+    if (tab.dataset.tab === 'favorites') renderFavorites();
+  });
+});
+
+// ================================
+// カテゴリーボタン
+// ================================
+function renderCategoryButtons() {
+  const container = document.getElementById('categoryButtons');
+  container.innerHTML = '';
+  Object.keys(examples).forEach(cat => {
+    const btn = document.createElement('button');
+    btn.className = 'cat-btn' + (cat === currentCategory ? ' active' : '');
+    btn.textContent = cat;
+    // 喪主カテゴリーは特別な色
+    if (cat === '🕊喪主') {
+      if (cat === currentCategory) {
+        btn.style.background = '#ffe066';
+        btn.style.color = '#000';
+        btn.style.borderColor = '#ffe066';
+      } else {
+        btn.style.background = '#2a1f3d';
+        btn.style.borderColor = '#9d7fbf';
+        btn.style.color = '#dcc4f0';
+      }
+    }
+    // 自己紹介カテゴリーは桜色
+    if (cat === '🌸自己紹介') {
+      if (cat === currentCategory) {
+        btn.style.background = '#ffe066';
+        btn.style.color = '#000';
+        btn.style.borderColor = '#ffe066';
+      } else {
+        btn.style.background = '#3d1f2a';
+        btn.style.borderColor = '#ff8aaa';
+        btn.style.color = '#ffc4d6';
+      }
+    }
+    btn.onclick = () => {
+      playBeep(700);
+      currentCategory = cat;
+      renderCategoryButtons();
+      renderExamples();
+    };
+    container.appendChild(btn);
+  });
+}
+
+// ================================
+// 例文表示
+// ================================
+function renderExamples() {
+  const container = document.getElementById('exampleList');
+  const keyword = document.getElementById('searchBox').value.trim();
+  container.innerHTML = '';
+
+  let list;
+  if (keyword) {
+    // 全カテゴリーから検索
+    list = [];
+    Object.values(examples).forEach(arr => {
+      arr.forEach(ex => {
+        if (ex.t.includes(keyword)) list.push(ex);
+      });
+    });
+  } else {
+    list = examples[currentCategory] || [];
+  }
+
+  // 喪主カテゴリーの注意書き
+  if (!keyword && currentCategory === '🕊喪主') {
+    const notice = document.createElement('div');
+    notice.style.cssText = 'background:#2a1f3d;border:2px solid #ffe066;padding:12px;border-radius:4px;margin-bottom:12px;font-size:13px;line-height:1.7;';
+    notice.innerHTML = `
+      <div style="color:#ffe066;font-weight:bold;margin-bottom:6px;">🕊 喪主挨拶について</div>
+      <div style="color:#fff;">
+        ・場面別：通夜（#101-105）／葬儀告別式（#106-110）／出棺（#111-114）／精進落とし（#115-117）／略式（#118-120）<br>
+        ・「〇〇」を故人のお名前に置き換えてください<br>
+        ・1〜2分程度、ゆっくり丁寧に話すのが基本です<br>
+        ・無理に暗記せず、紙に書いて読んでも失礼ではありません
+      </div>
+    `;
+    container.appendChild(notice);
+  }
+
+  // 自己紹介カテゴリーの注意書き
+  if (!keyword && currentCategory === '🌸自己紹介') {
+    const notice = document.createElement('div');
+    notice.style.cssText = 'background:#3d1f2a;border:2px solid #ff8aaa;padding:12px;border-radius:4px;margin-bottom:12px;font-size:13px;line-height:1.7;';
+    notice.innerHTML = `
+      <div style="color:#ff8aaa;font-weight:bold;margin-bottom:6px;">🌸 自己紹介について</div>
+      <div style="color:#fff;">
+        ・場面別：基本（#201-203）／中途（#204-206）／趣味交える（#207-209）／新卒（#210-211）／略式（#212-214）／異動転勤（#215-216）／パート（#217-218）／個性派（#219-220）<br>
+        ・「〇〇」をお名前・出身地・趣味などに置き換えてください<br>
+        ・<b style="color:#ff8aaa;">第一印象が大事！</b> ハキハキと、笑顔で<br>
+        ・名前は<b style="color:#ff8aaa;">ゆっくりはっきり</b>、聞き取りやすく<br>
+        ・30秒〜1分が目安。長すぎない方が好印象です
+      </div>
+    `;
+    container.appendChild(notice);
+  }
+
+  if (list.length === 0) {
+    container.innerHTML = '<div class="empty-msg">該当する例文がありません</div>';
+    return;
+  }
+
+  list.forEach(ex => {
+    const card = document.createElement('div');
+    card.className = 'example-card';
+    const isFav = favorites.includes(ex.n);
+    card.innerHTML = `
+      <div class="example-num">📜 例文 #${ex.n}</div>
+      <div class="example-text">${ex.t}</div>
+      <div class="example-actions">
+        <button class="action-btn fav ${isFav?'active':''}" onclick="toggleFav(${ex.n})">${isFav?'★':'☆'} お気に入り</button>
+        <button class="action-btn copy" onclick="copyText(${ex.n})">📋 コピー</button>
+        <button class="action-btn" onclick="practiceExample(${ex.n})">🎙 練習</button>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+// 検索
+document.getElementById('searchBox').addEventListener('input', renderExamples);
+
+// ================================
+// お気に入り
+// ================================
+function toggleFav(n) {
+  playBeep(900);
+  const idx = favorites.indexOf(n);
+  if (idx >= 0) favorites.splice(idx, 1);
+  else favorites.push(n);
+  localStorage.setItem('speechApp_favs', JSON.stringify(favorites));
+  renderExamples();
+  showToast(idx >= 0 ? '★ お気に入りから外しました' : '★ お気に入りに追加しました');
+}
+
+function renderFavorites() {
+  const container = document.getElementById('favoriteList');
+  if (favorites.length === 0) {
+    container.innerHTML = '<div class="empty-msg">まだお気に入りがありません<br>例文集の☆ボタンで追加できます</div>';
+    return;
+  }
+  container.innerHTML = '';
+  // 全例文から検索
+  const allExamples = [];
+  Object.values(examples).forEach(arr => arr.forEach(ex => allExamples.push(ex)));
+
+  favorites.forEach(n => {
+    const ex = allExamples.find(e => e.n === n);
+    if (!ex) return;
+    const card = document.createElement('div');
+    card.className = 'example-card';
+    card.innerHTML = `
+      <div class="example-num">⭐ 例文 #${ex.n}</div>
+      <div class="example-text">${ex.t}</div>
+      <div class="example-actions">
+        <button class="action-btn fav active" onclick="toggleFav(${ex.n})">★ 解除</button>
+        <button class="action-btn copy" onclick="copyText(${ex.n})">📋 コピー</button>
+        <button class="action-btn" onclick="practiceExample(${ex.n})">🎙 練習</button>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+// ================================
+// コピー
+// ================================
+function copyText(n) {
+  playBeep(1000);
+  const allExamples = [];
+  Object.values(examples).forEach(arr => arr.forEach(ex => allExamples.push(ex)));
+  const ex = allExamples.find(e => e.n === n);
+  if (!ex) return;
+
+  // iOS対応コピー
+  const ta = document.createElement('textarea');
+  ta.value = ex.t;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try {
+    document.execCommand('copy');
+    showToast('📋 クリップボードにコピーしました');
+  } catch(e) {
+    showToast('コピーに失敗しました');
+  }
+  document.body.removeChild(ta);
+}
+
+// ================================
+// 本番練習
+// ================================
+function practiceExample(n) {
+  playBeep(1100);
+  const allExamples = [];
+  Object.values(examples).forEach(arr => arr.forEach(ex => allExamples.push(ex)));
+  const ex = allExamples.find(e => e.n === n);
+  if (!ex) return;
+
+  document.getElementById('practiceDisplay').textContent = ex.t;
+  // タブ切り替え
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+  document.querySelector('[data-tab="practice"]').classList.add('active');
+  document.getElementById('tab-practice').classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ================================
+// タイマー
+// ================================
+let trainingInterval = null;
+let trainingSec = 0;
+function startTrainingTimer() {
+  if (trainingInterval) return;
+  playBeep(1200);
+  trainingInterval = setInterval(() => {
+    trainingSec++;
+    document.getElementById('trainingTimer').textContent = formatTime(trainingSec);
+  }, 1000);
+}
+function stopTrainingTimer() {
+  playBeep(600);
+  clearInterval(trainingInterval);
+  trainingInterval = null;
+  trainingSec = 0;
+  document.getElementById('trainingTimer').textContent = '00:00';
+}
+
+let practiceInterval = null;
+let practiceSec = 0;
+function startPracticeTimer() {
+  if (practiceInterval) return;
+  playBeep(1200);
+  practiceInterval = setInterval(() => {
+    practiceSec++;
+    document.getElementById('practiceTimer').textContent = formatTime(practiceSec);
+  }, 1000);
+}
+function stopPracticeTimer() {
+  playBeep(600);
+  clearInterval(practiceInterval);
+  practiceInterval = null;
+  practiceSec = 0;
+  document.getElementById('practiceTimer').textContent = '00:00';
+}
+
+function formatTime(s) {
+  const m = Math.floor(s/60);
+  const sec = s % 60;
+  return String(m).padStart(2,'0') + ':' + String(sec).padStart(2,'0');
+}
+
+// ================================
+// メモ
+// ================================
+function loadMemo() {
+  document.getElementById('memoArea').value = localStorage.getItem('speechApp_memo') || '';
+}
+function saveMemo() {
+  playBeep(1000);
+  localStorage.setItem('speechApp_memo', document.getElementById('memoArea').value);
+  showToast('💾 メモを保存しました');
+}
+
+// ================================
+// トースト
+// ================================
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2000);
+}
+</script>
+</body>
+</html>
